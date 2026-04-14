@@ -1,0 +1,11 @@
+{
+  "name": "kaizen-kulture",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "openai": "^4.77.0",
+    "twilio": "^5.4.0"
+  }
+}

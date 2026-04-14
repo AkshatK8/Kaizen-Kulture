@@ -14,7 +14,9 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Oxanium:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="chalkboard.css" />
     <link rel="stylesheet" href="media.css" />
+    <link rel="stylesheet" href="chat-widget.css" />
   </head>
   <body>
     <header class="page-header">
@@ -62,40 +64,208 @@
           <p class="label">Services Menu</p>
           <h2>Automotive Media Pricing</h2>
           <div class="service-list">
-            <article class="service">
-              <div>
-                <h3>Photo Session</h3>
-                <p>10-15 professionally edited images. Delivery: 1-2 days.</p>
+            <article
+              class="service"
+              tabindex="0"
+              data-preview-src="assets/rwb-s1k.png"
+              data-preview-alt="Automotive photo session sample still"
+              aria-label="Photo Session, $50. View details and sample."
+            >
+              <div class="service-row">
+                <div class="service-main">
+                  <h3>Photo Session</h3>
+                  <p>10-15 professionally edited images. Delivery: 1-2 days.</p>
+                </div>
+                <div class="service-price" aria-hidden="true">$50</div>
               </div>
-              <span>$50</span>
+              <div class="service-hovercard">
+                <p class="service-hovercard-lead">
+                  Location stills with deliberate framing and color—built for social grids, dealers, and print-ready
+                  drops.
+                </p>
+                <ul class="service-hovercard-list">
+                  <li>Composition and lighting tuned to the car</li>
+                  <li>Color-matched editing across the full set</li>
+                  <li>Web-ready exports plus full-resolution files</li>
+                </ul>
+              </div>
+              <div class="service-details-source" hidden>
+                <p>
+                  A dedicated static shoot focused on clean lines, accurate color, and a consistent look across every
+                  frame. Ideal for launches, listings, and brand posts where stills carry the story.
+                </p>
+                <p class="service-details-heading">What you get</p>
+                <ul class="service-details-list">
+                  <li>10-15 edited images delivered digitally</li>
+                  <li>Composition and lighting tailored to the vehicle and location</li>
+                  <li>Color-matched editing across the full gallery</li>
+                  <li>Web-optimized exports plus full-resolution files for print</li>
+                </ul>
+                <p class="service-details-meta"><strong>Turnaround:</strong> 1-2 days</p>
+                <p class="service-details-meta"><strong>Price:</strong> $50</p>
+              </div>
             </article>
-            <article class="service">
-              <div>
-                <h3>Motion Photo Package</h3>
-                <p>Static + rolling motion photos. 10-15 edited images total. Delivery: 1-2 days.</p>
+            <article
+              class="service"
+              tabindex="0"
+              data-preview-src="assets/livery-nsx.png"
+              data-preview-alt="Automotive static and rolling photo sample"
+              aria-label="Motion Photo Package, $75. View details and sample."
+            >
+              <div class="service-row">
+                <div class="service-main">
+                  <h3>Motion Photo Package</h3>
+                  <p>Static + rolling motion photos. 10-15 edited images total. Delivery: 1-2 days.</p>
+                </div>
+                <div class="service-price" aria-hidden="true">$75</div>
               </div>
-              <span>$75</span>
+              <div class="service-hovercard">
+                <p class="service-hovercard-lead">
+                  One delivery that pairs hero stills with rolling shots so your build reads strong standing still and in
+                  motion.
+                </p>
+                <ul class="service-hovercard-list">
+                  <li>Matched grade across static and rollers</li>
+                  <li>Motion-aware framing for speed and clarity</li>
+                  <li>Strong fit for launches and dealer listings</li>
+                </ul>
+              </div>
+              <div class="service-details-source" hidden>
+                <p>
+                  Combines parked hero frames with rolling motion stills in one cohesive set. One grade, one delivery,
+                  built to show detail up close and energy on the move.
+                </p>
+                <p class="service-details-heading">What you get</p>
+                <ul class="service-details-list">
+                  <li>10-15 edited images total across static and rolling shots</li>
+                  <li>Consistent color and contrast between motion and parked frames</li>
+                  <li>Rolling sequences planned for safe roads and clear backgrounds</li>
+                  <li>Digital delivery with web-ready and full-resolution files</li>
+                </ul>
+                <p class="service-details-meta"><strong>Turnaround:</strong> 1-2 days</p>
+                <p class="service-details-meta"><strong>Price:</strong> $75</p>
+              </div>
             </article>
-            <article class="service">
-              <div>
-                <h3>Mini Roller Package</h3>
-                <p>10-second roller edit. Pre-planned route. 5-7 day delivery.</p>
+            <article
+              class="service"
+              tabindex="0"
+              data-preview-src="assets/black-mclaren.png"
+              data-preview-alt="Automotive roller edit sample frame"
+              aria-label="Mini Roller Package, $100. View details and sample."
+            >
+              <div class="service-row">
+                <div class="service-main">
+                  <h3>Mini Roller Package</h3>
+                  <p>10-second roller edit. Pre-planned route. 5-7 day delivery.</p>
+                </div>
+                <div class="service-price" aria-hidden="true">$100</div>
               </div>
-              <span>$100</span>
+              <div class="service-hovercard">
+                <p class="service-hovercard-lead">
+                  A tight roller cut on a planned route—fast turnaround energy for social without a full feature edit.
+                </p>
+                <ul class="service-hovercard-list">
+                  <li>10-second delivered edit</li>
+                  <li>Route planning and safety-first pacing</li>
+                  <li>Clean audio mix with engine presence</li>
+                </ul>
+              </div>
+              <div class="service-details-source" hidden>
+                <p>
+                  A short roller film built around a pre-planned, safe route. Pacing, cuts, and sound are tuned for a
+                  punchy clip that fits feeds and promos.
+                </p>
+                <p class="service-details-heading">What you get</p>
+                <ul class="service-details-list">
+                  <li>10-second edited roller delivered digitally</li>
+                  <li>Pre-shoot route planning and shot list</li>
+                  <li>Level audio with clear engine presence</li>
+                  <li>Color grade matched to Kaizen Media’s automotive look</li>
+                </ul>
+                <p class="service-details-meta"><strong>Turnaround:</strong> 5-7 days</p>
+                <p class="service-details-meta"><strong>Price:</strong> $100</p>
+              </div>
             </article>
-            <article class="service">
-              <div>
-                <h3>Roller + Photo Package</h3>
-                <p>10-15 second cinematic roller + 10-15 photos. Client-selected music. 5-10 day delivery.</p>
+            <article
+              class="service"
+              tabindex="0"
+              data-preview-src="assets/blue-porsche.png"
+              data-preview-alt="Roller and photo package sample still"
+              aria-label="Roller + Photo Package, $150. View details and sample."
+            >
+              <div class="service-row">
+                <div class="service-main">
+                  <h3>Roller + Photo Package</h3>
+                  <p>10-15 second cinematic roller + 10-15 photos. Client-selected music. 5-10 day delivery.</p>
+                </div>
+                <div class="service-price" aria-hidden="true">$150</div>
               </div>
-              <span>$150</span>
+              <div class="service-hovercard">
+                <p class="service-hovercard-lead">
+                  Cinematic roller length plus a companion photo set and soundtrack you choose—one coordinated release.
+                </p>
+                <ul class="service-hovercard-list">
+                  <li>10-15s roller plus 10-15 edited photos</li>
+                  <li>Music sync with your selected track</li>
+                  <li>Color continuity between video and stills</li>
+                </ul>
+              </div>
+              <div class="service-details-source" hidden>
+                <p>
+                  A matched video and photo bundle for campaigns that need motion and stills in the same visual language.
+                  The roller is cut to your track; photos are graded to align with the film.
+                </p>
+                <p class="service-details-heading">What you get</p>
+                <ul class="service-details-list">
+                  <li>10-15 second cinematic roller edit</li>
+                  <li>10-15 edited photos from the same session</li>
+                  <li>Client-selected licensed music with edited sync</li>
+                  <li>Delivery formats for web and high-quality playback</li>
+                </ul>
+                <p class="service-details-meta"><strong>Turnaround:</strong> 5-10 days</p>
+                <p class="service-details-meta"><strong>Price:</strong> $150</p>
+              </div>
             </article>
-            <article class="service">
-              <div>
-                <h3>Cinematic Feature</h3>
-                <p>30-60 second cinematic film + 10-15 photos. Drone shots and layered sequences. 7-14 day delivery.</p>
+            <article
+              class="service"
+              tabindex="0"
+              data-preview-src="assets/black-fpace.png"
+              data-preview-alt="Cinematic feature and photo bundle sample"
+              aria-label="Cinematic Feature, $350. View details and sample."
+            >
+              <div class="service-row">
+                <div class="service-main">
+                  <h3>Cinematic Feature</h3>
+                  <p>30-60 second cinematic film + 10-15 photos. Drone shots and layered sequences. 7-14 day delivery.</p>
+                </div>
+                <div class="service-price" aria-hidden="true">$350</div>
               </div>
-              <span>$350</span>
+              <div class="service-hovercard">
+                <p class="service-hovercard-lead">
+                  Long-form storytelling with layered edits, optional drone inserts, and photos graded to the film.
+                </p>
+                <ul class="service-hovercard-list">
+                  <li>30-60 second cinematic cut</li>
+                  <li>Drone and detail sequences when they fit the story</li>
+                  <li>10-15 photos matched to the feature grade</li>
+                </ul>
+              </div>
+              <div class="service-details-source" hidden>
+                <p>
+                  A flagship edit for builds and brands that need atmosphere, rhythm, and range. Sequences layer detail,
+                  environment, and motion; optional drone shots add scale when the location supports it.
+                </p>
+                <p class="service-details-heading">What you get</p>
+                <ul class="service-details-list">
+                  <li>30-60 second cinematic film with structured story beats</li>
+                  <li>Layered sequences, including detail and environment coverage</li>
+                  <li>Drone segments when location, weather, and regulations allow</li>
+                  <li>10-15 photos graded to match the film</li>
+                  <li>Digital delivery with formats suited for web and presentations</li>
+                </ul>
+                <p class="service-details-meta"><strong>Turnaround:</strong> 7-14 days</p>
+                <p class="service-details-meta"><strong>Price:</strong> $350</p>
+              </div>
             </article>
           </div>
 
@@ -118,5 +288,134 @@
         <p>Kaizen Media | Tampa, FL</p>
       </div>
     </footer>
+
+    <div class="service-modal" id="service-modal" hidden>
+      <div class="service-modal-backdrop" data-close-modal tabindex="-1"></div>
+      <div
+        class="service-modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="service-modal-title"
+        tabindex="-1"
+      >
+        <button type="button" class="service-modal-close" data-close-modal aria-label="Close preview">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <figure class="service-modal-media">
+          <img id="service-modal-img" src="" alt="" width="1200" height="800" decoding="async" />
+        </figure>
+        <div class="service-modal-body">
+          <h3 id="service-modal-title"></h3>
+          <div id="service-modal-details" class="service-modal-details"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var modal = document.getElementById("service-modal");
+        if (!modal) return;
+
+        var img = document.getElementById("service-modal-img");
+        var titleEl = document.getElementById("service-modal-title");
+        var detailsEl = document.getElementById("service-modal-details");
+        var dialog = modal.querySelector(".service-modal-dialog");
+        var lastFocused = null;
+
+        function getCloseTargets() {
+          return modal.querySelectorAll("[data-close-modal], .service-modal-close");
+        }
+
+        function blurAllServices() {
+          var ae = document.activeElement;
+          if (!ae || !ae.closest) return;
+          if (ae.closest(".service")) {
+            ae.blur();
+          }
+        }
+
+        function openModal(article) {
+          if (!article || !img || !titleEl || !detailsEl) return;
+          lastFocused = document.activeElement;
+          var src = article.getAttribute("data-preview-src");
+          var alt = article.getAttribute("data-preview-alt") || "";
+          var title =
+            article.getAttribute("data-modal-title") ||
+            (article.querySelector("h3") && article.querySelector("h3").textContent) ||
+            "Service";
+          var source = article.querySelector(".service-details-source");
+
+          img.src = src || "";
+          img.alt = alt;
+          titleEl.textContent = title;
+          detailsEl.innerHTML = source ? source.innerHTML : "";
+
+          modal.hidden = false;
+          modal.classList.add("is-open");
+          document.body.classList.add("service-modal-open");
+
+          requestAnimationFrame(function () {
+            if (dialog) dialog.focus();
+          });
+        }
+
+        function closeModal() {
+          modal.classList.remove("is-open");
+          modal.hidden = true;
+          document.body.classList.remove("service-modal-open");
+          img.removeAttribute("src");
+          if (detailsEl) detailsEl.innerHTML = "";
+          if (lastFocused && lastFocused.classList && lastFocused.classList.contains("service")) {
+            lastFocused.blur();
+          }
+          lastFocused = null;
+        }
+
+        document.querySelectorAll(".service").forEach(function (article) {
+          article.addEventListener("click", function () {
+            openModal(article);
+          });
+          article.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openModal(article);
+            }
+          });
+        });
+
+        getCloseTargets().forEach(function (el) {
+          el.addEventListener("click", function (e) {
+            e.preventDefault();
+            closeModal();
+          });
+        });
+
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal || e.target.classList.contains("service-modal-backdrop")) {
+            closeModal();
+          }
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && modal.classList.contains("is-open")) {
+            closeModal();
+          }
+        });
+
+        document.addEventListener(
+          "pointerdown",
+          function (e) {
+            if (e.target.closest(".service")) return;
+            blurAllServices();
+          },
+          true
+        );
+
+        window.addEventListener("pageshow", function () {
+          blurAllServices();
+        });
+      })();
+    </script>
+    <script src="chat-widget.js" defer></script>
   </body>
 </html>

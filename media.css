@@ -18,7 +18,7 @@
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   font-family: var(--font-secondary);
   line-height: 1.6;
@@ -35,9 +35,12 @@ a {
 
 .page-header {
   padding-bottom: 4rem;
-  background-image: url("assets/blue-r8.png");
-  background-size: cover;
-  background-position: center;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 7, 13, 0.78) 0%,
+    rgba(6, 7, 13, 0.42) 55%,
+    rgba(6, 7, 13, 0.5) 100%
+  );
 }
 
 .nav {
@@ -195,48 +198,19 @@ h3 {
 
 .services {
   position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.04), transparent 38%),
-    radial-gradient(circle at 78% 72%, rgba(255, 255, 255, 0.03), transparent 34%),
-    linear-gradient(180deg, #080a0f, #0b0f18 42%, #090c14);
-}
-
-.services::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.3;
-  background:
-    repeating-linear-gradient(
-      8deg,
-      rgba(255, 255, 255, 0.028) 0px,
-      rgba(255, 255, 255, 0.028) 1px,
-      transparent 1px,
-      transparent 7px
-    ),
-    repeating-linear-gradient(
-      -8deg,
-      rgba(0, 0, 0, 0.25) 0px,
-      rgba(0, 0, 0, 0.25) 2px,
-      transparent 2px,
-      transparent 11px
-    );
-}
-
-.services::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.1;
+  overflow: visible;
+  background-color: #06070d;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='760' viewBox='0 0 260 760'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 736c42-40 45-95 26-146-18-49-17-100 17-144 29-38 37-91 12-136-24-43-25-92 6-133 28-37 37-78 23-122'/%3E%3Cpath d='M92 650c16-13 30-16 46-12-14 14-28 20-46 12z'/%3E%3Cpath d='M84 593c21-15 36-17 55-10-16 17-32 21-55 10z'/%3E%3Cpath d='M88 522c18-13 33-15 50-9-13 15-28 18-50 9z'/%3E%3Cpath d='M76 469c17-14 33-18 52-12-15 17-32 22-52 12z'/%3E%3Cpath d='M82 390c20-14 36-18 57-10-16 17-34 21-57 10z'/%3E%3Cpath d='M72 331c17-14 31-18 49-12-13 16-28 21-49 12z'/%3E%3Cpath d='M78 262c18-13 35-16 53-10-14 15-30 19-53 10z'/%3E%3Cpath d='M66 208c16-13 30-16 47-10-13 14-26 18-47 10z'/%3E%3Cpath d='M118 694c21-5 36 2 48 18M132 629c20-7 36-1 50 16M130 560c18-7 33-2 45 12M126 489c16-7 31-2 43 10M130 419c18-6 32 0 44 13M120 349c17-5 30 1 41 14M124 281c16-5 30 1 40 13M116 220c16-5 29 1 39 12'/%3E%3Cpath d='M36 706c12-14 21-16 30-7-8 11-18 13-30 7z'/%3E%3Cpath d='M44 618c10-13 19-15 28-7-7 10-16 12-28 7z'/%3E%3Cpath d='M40 540c10-11 17-14 26-7-6 10-14 12-26 7z'/%3E%3C/g%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='760' viewBox='0 0 260 760'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M232 736c-42-40-45-95-26-146 18-49 17-100-17-144-29-38-37-91-12-136 24-43 25-92-6-133-28-37-37-78-23-122'/%3E%3Cpath d='M168 650c-16-13-30-16-46-12 14 14 28 20 46 12z'/%3E%3Cpath d='M176 593c-21-15-36-17-55-10 16 17 32 21 55 10z'/%3E%3Cpath d='M172 522c-18-13-33-15-50-9 13 15 28 18 50 9z'/%3E%3Cpath d='M184 469c-17-14-33-18-52-12 15 17 32 22 52 12z'/%3E%3Cpath d='M178 390c-20-14-36-18-57-10 16 17 34 21 57 10z'/%3E%3Cpath d='M188 331c-17-14-31-18-49-12 13 16 28 21 49 12z'/%3E%3Cpath d='M182 262c-18-13-35-16-53-10 14 15 30 19 53 10z'/%3E%3Cpath d='M194 208c-16-13-30-16-47-10 13 14 26 18 47 10z'/%3E%3Cpath d='M142 694c-21-5-36 2-48 18M128 629c-20-7-36-1-50 16M130 560c-18-7-33-2-45 12M134 489c-16-7-31-2-43 10M130 419c-18-6-32 0-44 13M140 349c-17-5-30 1-41 14M136 281c-16-5-30 1-40 13M144 220c-16-5-29 1-39 12'/%3E%3Cpath d='M224 706c-12-14-21-16-30-7 8 11 18 13 30 7z'/%3E%3Cpath d='M216 618c-10-13-19-15-28-7 7 10 16 12 28 7z'/%3E%3Cpath d='M220 540c-10-11-17-14-26-7 6 10 14 12 26 7z'/%3E%3C/g%3E%3C/svg%3E");
-  background-repeat: repeat-y, repeat-y;
-  background-position: left 0 top 0, right 0 top 0;
-  background-size: 128px auto, 128px auto;
+    linear-gradient(
+      180deg,
+      rgba(4, 6, 12, 0.88) 0%,
+      rgba(4, 6, 12, 0.72) 42%,
+      rgba(4, 6, 12, 0.9) 100%
+    ),
+    url("assets/road-city.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%, cover;
+  background-position: center, calc(55%) center;
 }
 
 .services .container {
@@ -251,14 +225,50 @@ h3 {
 }
 
 .service {
+  position: relative;
   border: 1px solid var(--line);
   border-radius: 0.95rem;
   background: rgba(255, 255, 255, 0.02);
   padding: 1rem 1.1rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service:focus-within {
+  z-index: 2;
+  border-color: rgba(255, 154, 134, 0.45);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service:hover {
+    z-index: 2;
+    border-color: rgba(255, 154, 134, 0.45);
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.service:focus {
+  outline: none;
+}
+
+.service:focus-visible {
+  outline: 2px solid rgba(255, 154, 134, 0.85);
+  outline-offset: 3px;
+}
+
+.service-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
+  width: 100%;
+}
+
+.service-main {
+  min-width: 0;
 }
 
 .service p {
@@ -266,11 +276,230 @@ h3 {
   color: var(--muted);
 }
 
-.service span {
+.service-price {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0.65rem;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
   font-weight: 800;
   font-size: 1.6rem;
   color: #ffffff;
   white-space: nowrap;
+  user-select: none;
+}
+
+.service-hovercard {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 14, 22, 0.96);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  color: var(--text);
+  z-index: 5;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 6px, 0);
+  transition: opacity 0.18s ease, visibility 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.service-hovercard::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  margin-left: -6px;
+  width: 12px;
+  height: 12px;
+  background: rgba(12, 14, 22, 0.96);
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  transform: rotate(45deg);
+}
+
+.service-hovercard-lead {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #dce1ee;
+}
+
+.service-hovercard-list {
+  margin: 0.55rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.service-hovercard-list li + li {
+  margin-top: 0.25rem;
+}
+
+.service:focus-within .service-hovercard {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service:hover .service-hovercard {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-hovercard,
+  .service {
+    transition: none;
+  }
+}
+
+.service-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.service-modal[hidden] {
+  display: none !important;
+}
+
+.service-modal.is-open {
+  display: grid;
+}
+
+.service-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 5, 10, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.service-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 100%);
+  max-height: min(92vh, 900px);
+  overflow: auto;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, #0e121c, #0a0d14);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  outline: none;
+}
+
+.service-modal-close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 2;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(8, 10, 16, 0.85);
+  color: var(--text);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.service-modal-close:hover,
+.service-modal-close:focus-visible {
+  outline: none;
+  border-color: rgba(255, 154, 134, 0.75);
+  background: rgba(255, 77, 45, 0.18);
+}
+
+.service-modal-media {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  background: #05060a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.service-modal-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-modal-body {
+  padding: 1.1rem 1.2rem 1.25rem;
+}
+
+.service-modal-body h3 {
+  font-size: 1.35rem;
+}
+
+.service-modal-details {
+  margin-top: 0.65rem;
+}
+
+.service-modal-details > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.service-modal-details > p + p {
+  margin-top: 0.65rem;
+}
+
+.service-modal-details .service-details-heading {
+  margin: 1rem 0 0.4rem;
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.service-modal-details .service-details-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.service-modal-details .service-details-list li + li {
+  margin-top: 0.35rem;
+}
+
+.service-modal-details .service-details-meta {
+  margin: 0.65rem 0 0;
+  font-size: 0.92rem;
+  color: #dce1ee;
+}
+
+.service-modal-details .service-details-meta strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+body.service-modal-open {
+  overflow: hidden;
 }
 
 .addons {
@@ -311,12 +540,15 @@ footer {
 }
 
 @media (max-width: 760px) {
-  .service {
+  .service-row {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .service span {
+  .service-price {
+    align-self: stretch;
+    width: 100%;
+    text-align: center;
     font-size: 1.35rem;
   }
 
