@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaizen Kulture</title>
+    <meta
+      name="description"
+      content="Kaizen Kulture is a community grounded in continuous improvement, discipline, and purpose."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Oxanium:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="overlay"></div>
+      <nav class="top-nav container">
+        <a class="brand" href="#">Kaizen Kulture</a>
+        <div class="nav-links">
+          <a class="nav-button nav-accent" href="kaizen-media.html">Media</a>
+        </div>
+      </nav>
+
+      <section class="hero container">
+        <p class="eyebrow">Kaizen Kulture</p>
+        <h1>Continuous improvement, Driven by Kulture</h1>
+        <p class="hero-copy">
+          A community built on discipline, intention, and growth. We unite
+          people who choose progress over noise and purpose over chaos.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#about">Explore the Standard</a>
+          <a class="button ghost" href="#pillars">See Our Philosophy</a>
+          <a class="button ghost" href="kaizen-media.html">View Media</a>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section id="about" class="section dark">
+        <div class="container two-column">
+          <div>
+            <p class="section-label">About Kaizen Kulture</p>
+            <h2>More Than Cars. A Standard for Growth.</h2>
+          </div>
+          <div class="stack">
+            <p>
+              Kaizen Kulture is founded on continuous improvement: becoming
+              better every single day. What began with a shared love for
+              automotive culture has evolved into a purpose-driven community.
+            </p>
+            <p>
+              In a scene where attention often rewards chaos, we represent a
+              cleaner path. Our meets, our content, and our presence are
+              intentional, respectful, and focused on progression.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pillars" class="section">
+        <div class="container">
+          <p class="section-label">Our Pillars</p>
+          <h2>How We Show Up</h2>
+          <div class="cards">
+            <article class="card">
+              <h3>Discipline</h3>
+              <p>
+                Consistency in action. Showing up with intention and refining
+                the craft every day.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Respect</h3>
+              <p>
+                Respect for the scene, the people, and the process that builds
+                real culture over time.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Purpose</h3>
+              <p>
+                No reckless behavior, no unnecessary noise. Every move reflects
+                a standard.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section showcase">
+        <div class="container">
+          <p class="section-label">The Atmosphere</p>
+          <h2>Cinematic Energy. Focused Execution.</h2>
+          <div class="photo-grid">
+            <figure class="photo one" role="img" aria-label="Sports car at dusk"></figure>
+            <figure class="photo two" role="img" aria-label="Red sports car close-up"></figure>
+            <figure class="photo three" role="img" aria-label="Night city supercar scene"></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section manifesto">
+        <div class="container manifesto-box">
+          <p class="section-label">The Manifesto</p>
+          <p class="quote">This is more than a group.</p>
+          <p class="quote">It is a mindset.</p>
+          <p class="quote">It is a standard.</p>
+          <h2>It is Kaizen.</h2>
+        </div>
+      </section>
+
+      <section class="section media-cta">
+        <div class="container media-cta-box">
+          <p class="section-label">Kaizen Media</p>
+          <h2>Automotive Photography & Cinematic Video</h2>
+          <p>
+            From rolling shots to full cinematic features, Kaizen Media captures
+            purpose, motion, and style with clean execution.
+          </p>
+          <a class="button primary" href="kaizen-media.html">Media</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> Kaizen Kulture. All rights reserved.</p>
+        <p>Built for progress.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
