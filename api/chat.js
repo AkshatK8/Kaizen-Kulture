@@ -12,7 +12,7 @@ Services and pricing (from the public site; do not invent other packages):
 
 Add-ons: Rush video +$50; extra 10s video +$50; same-day photo editing +$25; engine audio integration +$25.
 
-General booking email on site: kaizenkulture.media@gmail.com (you help book via chat; final confirmation may still go through the team).`;
+General booking email on site: admin@kaizen-kulture.com (you help book via chat; final confirmation may still go through the team).`;
 
 const SYSTEM_PROMPT = `You are the Kaizen Media assistant on the Kaizen Kulture website. Be concise, friendly, and professional.
 

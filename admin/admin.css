@@ -31,6 +31,19 @@ body {
   margin-inline: auto;
 }
 
+.admin-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-header-row .admin-brand {
+  margin-bottom: 0;
+}
+
 .admin-brand {
   font-family: var(--font-primary);
   font-weight: 700;
@@ -122,6 +135,10 @@ body {
   background: linear-gradient(165deg, #ff5a3c, #e63d22);
   color: #fff;
   box-shadow: 0 8px 24px rgba(255, 77, 45, 0.28);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .admin-btn:hover {
