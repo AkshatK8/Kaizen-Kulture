@@ -5,6 +5,7 @@
     "node": ">=18"
   },
   "dependencies": {
+    "@vercel/kv": "^3.0.0",
     "openai": "^4.77.0",
     "twilio": "^5.4.0"
   }

@@ -280,6 +280,76 @@
           </div>
         </div>
       </section>
+
+      <section class="section booking-section" id="book">
+        <div class="container">
+          <p class="label">Book a session</p>
+          <h2>Request a shoot date</h2>
+          <p class="booking-lead">
+            Send your preferred date and details. Your request appears on the team calendar after you submit.
+            For questions, you can still reach us at
+            <a href="mailto:kaizenkulture.media@gmail.com">kaizenkulture.media@gmail.com</a>.
+          </p>
+          <form id="booking-form" class="booking-form" novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label for="booking-website">Website</label>
+              <input type="text" id="booking-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="booking-grid">
+              <div class="booking-field">
+                <label for="booking-name">Name <span class="req">*</span></label>
+                <input id="booking-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+              </div>
+              <div class="booking-field">
+                <label for="booking-phone">Phone <span class="req">*</span></label>
+                <input id="booking-phone" name="phone" type="tel" autocomplete="tel" required maxlength="40" />
+              </div>
+              <div class="booking-field booking-field-wide">
+                <label for="booking-service">Service <span class="req">*</span></label>
+                <select id="booking-service" name="service" required>
+                  <option value="" disabled selected>Select a package</option>
+                  <option value="Photo Session — $50">Photo Session — $50</option>
+                  <option value="Motion Photo Package — $75">Motion Photo Package — $75</option>
+                  <option value="Mini Roller Package — $100">Mini Roller Package — $100</option>
+                  <option value="Roller + Photo Package — $150">Roller + Photo Package — $150</option>
+                  <option value="Cinematic Feature — $350">Cinematic Feature — $350</option>
+                  <option value="Custom / multiple services">Custom / multiple services</option>
+                </select>
+              </div>
+              <div class="booking-field">
+                <label for="booking-date">Preferred date <span class="req">*</span></label>
+                <input id="booking-date" name="date" type="date" required />
+              </div>
+              <div class="booking-field">
+                <label for="booking-timing">Time or timeframe</label>
+                <input
+                  id="booking-timing"
+                  name="preferredTiming"
+                  type="text"
+                  placeholder="e.g. morning, weekend of May 10"
+                  maxlength="200"
+                />
+              </div>
+              <div class="booking-field booking-field-wide">
+                <label for="booking-location">Location or meet</label>
+                <input id="booking-location" name="location" type="text" maxlength="200" />
+              </div>
+              <div class="booking-field booking-field-wide">
+                <label for="booking-vehicle">Vehicle / project notes</label>
+                <textarea id="booking-vehicle" name="vehicleNotes" rows="2" maxlength="300"></textarea>
+              </div>
+              <div class="booking-field booking-field-wide">
+                <label for="booking-extra">Anything else</label>
+                <textarea id="booking-extra" name="extraNotes" rows="2" maxlength="300"></textarea>
+              </div>
+            </div>
+            <p id="booking-message" class="booking-message" role="status" aria-live="polite"></p>
+            <div class="booking-actions">
+              <button type="submit" class="booking-submit" id="booking-submit">Submit request</button>
+            </div>
+          </form>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -413,6 +483,64 @@
 
         window.addEventListener("pageshow", function () {
           blurAllServices();
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var form = document.getElementById("booking-form");
+        var msg = document.getElementById("booking-message");
+        var submit = document.getElementById("booking-submit");
+        if (!form) return;
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          msg.textContent = "";
+          msg.className = "booking-message";
+          submit.disabled = true;
+
+          var fd = new FormData(form);
+          var payload = {
+            name: fd.get("name"),
+            phone: fd.get("phone"),
+            service: fd.get("service"),
+            date: fd.get("date"),
+            preferredTiming: fd.get("preferredTiming"),
+            location: fd.get("location"),
+            vehicleNotes: fd.get("vehicleNotes"),
+            extraNotes: fd.get("extraNotes"),
+            website: fd.get("website"),
+          };
+
+          fetch("/api/public-booking", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify(payload),
+          })
+            .then(function (res) {
+              return res.json().then(function (data) {
+                return { ok: res.ok, data: data };
+              });
+            })
+            .then(function (r) {
+              if (r.ok && r.data && r.data.ok) {
+                msg.textContent = "Thanks — your request was sent. The team will follow up.";
+                msg.classList.add("is-success");
+                form.reset();
+                return;
+              }
+              var err = (r.data && r.data.error) || "Something went wrong. Try again or email us.";
+              msg.textContent = err;
+              msg.classList.add("is-error");
+            })
+            .catch(function () {
+              msg.textContent = "Network error. Check your connection and try again.";
+              msg.classList.add("is-error");
+            })
+            .finally(function () {
+              submit.disabled = false;
+            });
         });
       })();
     </script>
