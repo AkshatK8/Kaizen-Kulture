@@ -17,18 +17,17 @@ module.exports = async function handler(req, res) {
     return res.status(401).json({ error: "Unauthorized." });
   }
 
-  var kv;
-  try {
-    kv = require("@vercel/kv").kv;
-  } catch (e) {
-    return res.status(500).json({ error: "Storage module not available." });
-  }
+  var redis = require("./lib/bookings-redis");
 
   var raw;
   try {
-    raw = await kv.lrange(BOOKINGS_KEY, 0, -1);
+    raw = await redis.lRange(BOOKINGS_KEY, 0, -1);
   } catch (err) {
-    var msg = err instanceof Error ? err.message : "KV error";
+    var code = err && err.code;
+    if (code === "MISSING_REDIS") {
+      return res.status(500).json({ error: "Redis is not configured (REDIS_URL)." });
+    }
+    var msg = err instanceof Error ? err.message : "Redis error";
     return res.status(503).json({ error: "Could not load bookings.", detail: msg });
   }
 

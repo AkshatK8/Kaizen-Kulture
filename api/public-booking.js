@@ -93,17 +93,16 @@ module.exports = async function handler(req, res) {
     extraNotes: clampStr(body.extraNotes || "", 300),
   };
 
-  var kv;
-  try {
-    kv = require("@vercel/kv").kv;
-  } catch (e) {
-    return res.status(500).json({ error: "Storage module not available." });
-  }
+  var redis = require("./lib/bookings-redis");
 
   try {
-    await kv.rpush(BOOKINGS_KEY, JSON.stringify(entry));
+    await redis.rPush(BOOKINGS_KEY, JSON.stringify(entry));
   } catch (err) {
-    var msg = err instanceof Error ? err.message : "KV error";
+    var code = err && err.code;
+    if (code === "MISSING_REDIS") {
+      return res.status(500).json({ error: "Redis is not configured (REDIS_URL)." });
+    }
+    var msg = err instanceof Error ? err.message : "Redis error";
     return res.status(503).json({ error: "Could not save booking.", detail: msg });
   }
 
