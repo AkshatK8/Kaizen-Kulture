@@ -1,12 +1,12 @@
-const crypto = require("crypto");
+import crypto from "node:crypto";
 
-const COOKIE_NAME = "admin_session";
+export const COOKIE_NAME = "admin_session";
 const MAX_AGE_SEC = 7 * 24 * 60 * 60;
 
-function parseCookies(header) {
-  const out = {};
+export function parseCookies(header: string | null | undefined): Record<string, string> {
+  const out: Record<string, string> = {};
   if (!header || typeof header !== "string") return out;
-  header.split(";").forEach(function (part) {
+  header.split(";").forEach((part) => {
     const idx = part.indexOf("=");
     if (idx === -1) return;
     const k = part.slice(0, idx).trim();
@@ -20,7 +20,7 @@ function parseCookies(header) {
   return out;
 }
 
-function signSession(secret) {
+export function signSession(secret: string | undefined): string | null {
   if (!secret || typeof secret !== "string") return null;
   const exp = Date.now() + MAX_AGE_SEC * 1000;
   const payload = String(exp);
@@ -28,7 +28,7 @@ function signSession(secret) {
   return payload + "." + sig;
 }
 
-function verifySession(secret, cookieHeader) {
+export function verifySession(secret: string | undefined, cookieHeader: string | null | undefined): boolean {
   if (!secret || !cookieHeader) return false;
   const cookies = parseCookies(cookieHeader);
   const val = cookies[COOKIE_NAME];
@@ -46,7 +46,7 @@ function verifySession(secret, cookieHeader) {
   return true;
 }
 
-function buildSetCookie(value) {
+export function buildSetCookie(value: string): string {
   const parts = [
     COOKIE_NAME + "=" + encodeURIComponent(value),
     "Path=/",
@@ -60,10 +60,15 @@ function buildSetCookie(value) {
   return parts.join("; ");
 }
 
-module.exports = {
-  COOKIE_NAME,
-  signSession,
-  verifySession,
-  parseCookies,
-  buildSetCookie,
-};
+export function verifyPassword(input: unknown, expected: unknown): boolean {
+  if (typeof input !== "string" || typeof expected !== "string") return false;
+  const a = crypto.createHash("sha256").update(input, "utf8").digest();
+  const b = crypto.createHash("sha256").update(expected, "utf8").digest();
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+export function clampStr(s: unknown, max: number): string {
+  if (typeof s !== "string") return "";
+  const t = s.trim();
+  return t.length > max ? t.slice(0, max) + "\u2026" : t;
+}

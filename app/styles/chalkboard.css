@@ -1,0 +1,12 @@
+/* Full-site chalkboard backdrop (loaded before page styles). */
+html {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #090a0e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    background-color: #090a0e;
+  }
+}

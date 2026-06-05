@@ -2,11 +2,26 @@
   "name": "kaizen-kulture",
   "private": true,
   "engines": {
-    "node": ">=18"
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "next": "^16.2.7",
     "openai": "^4.77.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
     "redis": "^4.7.0",
     "twilio": "^5.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "@types/react": "^19.2.16",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^6.0.3"
   }
 }

@@ -1,0 +1,354 @@
+:root {
+  --bg: #090a0e;
+  --bg-elevated: #111319;
+  --panel: #161921;
+  --text: #f2efe8;
+  --muted: #b0b5c0;
+  --muted-strong: #949ba8;
+  --accent: #c6a96b;
+  --accent-soft: #d8bc83;
+  --accent-deep: #8d7548;
+  --line: rgba(198, 169, 107, 0.22);
+  --line-strong: rgba(242, 239, 232, 0.2);
+  --line-soft: rgba(242, 239, 232, 0.1);
+  --surface: linear-gradient(165deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+  --surface-strong: linear-gradient(170deg, rgba(214, 186, 126, 0.16), rgba(141, 117, 72, 0.12));
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.36);
+  --shadow-strong: 0 20px 46px rgba(0, 0, 0, 0.46);
+  --focus-ring: 2px solid rgba(216, 188, 131, 0.88);
+  --max-width: 1160px;
+  --font-primary: "Oxanium", system-ui, sans-serif;
+  --font-secondary: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-secondary);
+  background: transparent;
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 1rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 3rem, var(--max-width));
+  margin-inline: auto;
+}
+
+.site-header {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  isolation: isolate;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(9, 10, 14, 0.7) 0%, rgba(9, 10, 14, 0.48) 45%, rgba(9, 10, 14, 0.72) 100%),
+    url("/assets/black-mclaren.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.overlay {
+  display: none;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: 2.8rem 0 3.6rem;
+  max-width: 760px;
+}
+
+.eyebrow,
+.section-label {
+  font-family: var(--font-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--accent-soft);
+  margin: 0 0 0.75rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.12;
+  margin: 0;
+}
+
+h1 {
+  font-family: var(--font-primary);
+  letter-spacing: 0.035em;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6.8vw, 5.1rem);
+  max-width: 15ch;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family: var(--font-primary);
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-top: 0.25rem;
+  text-transform: uppercase;
+}
+
+h3 {
+  font-family: var(--font-primary);
+  font-size: 1.26rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.hero-copy {
+  margin: 1rem 0 0;
+  color: var(--text);
+  font-size: clamp(0.98rem, 1.45vw, 1.08rem);
+  max-width: 60ch;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.52);
+}
+
+.hero-actions {
+  margin-top: 1.3rem;
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.button {
+  font-family: var(--font-primary);
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.76rem 1.3rem;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(165deg, rgba(23, 26, 33, 0.86), rgba(16, 19, 25, 0.82));
+  color: var(--text);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.button.primary {
+  color: #fbf7ee;
+  border-color: rgba(216, 188, 131, 0.78);
+  background: var(--surface-strong);
+  text-shadow: 0 1px 8px rgba(20, 16, 8, 0.38);
+}
+
+.button.primary:hover {
+  transform: translateY(-1px);
+  border-color: rgba(216, 188, 131, 0.98);
+  box-shadow: 0 12px 30px rgba(44, 34, 14, 0.5), inset 0 1px 0 rgba(255, 245, 220, 0.35);
+}
+
+.button.ghost {
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.button.ghost:hover {
+  border-color: rgba(216, 188, 131, 0.52);
+  background: linear-gradient(165deg, rgba(29, 31, 39, 0.88), rgba(18, 20, 28, 0.84));
+}
+
+.button.secondary {
+  border-color: rgba(198, 169, 107, 0.42);
+  color: var(--accent-soft);
+}
+
+.section {
+  padding: clamp(4.6rem, 8vw, 6.2rem) 0;
+}
+
+.section.dark {
+  background: linear-gradient(180deg, rgba(12, 14, 19, 0.88), rgba(14, 17, 24, 0.82));
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.stack p {
+  margin-top: 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.cards {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.3rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.card p {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+}
+
+.showcase {
+  background: linear-gradient(180deg, rgba(10, 12, 18, 0.9), rgba(12, 15, 22, 0.78));
+}
+
+.photo-grid {
+  margin-top: 1.8rem;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 1rem;
+}
+
+.photo {
+  margin: 0;
+  border-radius: 1rem;
+  min-height: 340px;
+  border: 1px solid var(--line-soft);
+  background-size: cover;
+  background-position: center;
+}
+
+.photo.one {
+  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent), url("/assets/blue-porsche.png");
+}
+
+.photo.two {
+  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent), url("/assets/green-mclaren.png");
+}
+
+.photo.three {
+  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent), url("/assets/red-ferrari.png");
+}
+
+.manifesto {
+  padding-top: 4.5rem;
+  padding-bottom: 6rem;
+}
+
+.manifesto-box {
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  padding: 2.3rem;
+  text-align: center;
+  background-image: linear-gradient(180deg, rgba(198, 169, 107, 0.13), rgba(198, 169, 107, 0.02));
+  box-shadow: var(--shadow-strong);
+}
+
+.quote {
+  margin: 0.35rem 0;
+  color: #d5d0c4;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+}
+
+.manifesto-box h2 {
+  margin-top: 1rem;
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  color: var(--text);
+}
+
+.media-cta {
+  padding-top: 1rem;
+  padding-bottom: 6rem;
+}
+
+.media-cta-box {
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  padding: 2rem;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.03), rgba(198, 169, 107, 0.08));
+  box-shadow: var(--shadow-soft);
+}
+
+.media-cta-box p {
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.media-cta-box .button {
+  margin-top: 0.8rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line-soft);
+  background: linear-gradient(180deg, rgba(8, 9, 12, 0.96), rgba(8, 9, 12, 0.84));
+}
+
+.footer-inner {
+  padding: 1.2rem 0 1.6rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted-strong);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 980px) {
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 1.6rem, var(--max-width));
+  }
+
+  .hero {
+    padding: 2.3rem 0 3rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+  }
+}

@@ -1,5 +1,13 @@
-const { OpenAI } = require("openai");
-const twilio = require("twilio");
+import OpenAI from "openai";
+import type {
+  ChatCompletionMessageParam,
+  ChatCompletionTool,
+} from "openai/resources/chat/completions";
+import twilio from "twilio";
+import { clampStr } from "@/lib/admin-session";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 const SERVICES_CONTEXT = `Kaizen Media (Tampa, FL) — automotive photography and cinematic video.
 
@@ -27,7 +35,7 @@ When a user wants to book:
 
 After a successful tool call, briefly reassure them that the media team was notified by text and will follow up.`;
 
-const BOOKING_TOOL = {
+const BOOKING_TOOL: ChatCompletionTool = {
   type: "function",
   function: {
     name: "submit_booking_summary",
@@ -54,19 +62,19 @@ const MAX_MESSAGES = 32;
 const MAX_MSG_LEN = 4000;
 const MAX_SMS_LEN = 1500;
 
-function corsHeaders(res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+interface BookingArgs {
+  customerName: string;
+  customerPhone: string;
+  service: string;
+  preferredTiming: string;
+  location: string;
+  vehicleNotes: string;
+  extraNotes: string;
 }
 
-function clampStr(s, max) {
-  if (typeof s !== "string") return "";
-  const t = s.trim();
-  return t.length > max ? t.slice(0, max) + "…" : t;
-}
-
-function validateBookingArgs(raw) {
+function validateBookingArgs(
+  raw: Record<string, unknown>
+): { ok: true; data: BookingArgs } | { ok: false; error: string } {
   const name = clampStr(raw.customerName, 120);
   const phone = clampStr(raw.customerPhone, 40);
   const service = clampStr(raw.service, 400);
@@ -79,15 +87,15 @@ function validateBookingArgs(raw) {
       customerName: name,
       customerPhone: phone,
       service,
-      preferredTiming: clampStr(raw.preferredTiming || "", 200),
-      location: clampStr(raw.location || "", 200),
-      vehicleNotes: clampStr(raw.vehicleNotes || "", 300),
-      extraNotes: clampStr(raw.extraNotes || "", 300),
+      preferredTiming: clampStr(raw.preferredTiming ?? "", 200),
+      location: clampStr(raw.location ?? "", 200),
+      vehicleNotes: clampStr(raw.vehicleNotes ?? "", 300),
+      extraNotes: clampStr(raw.extraNotes ?? "", 300),
     },
   };
 }
 
-function formatSmsBody(data) {
+function formatSmsBody(data: BookingArgs): string {
   const lines = [
     "Kaizen Media — new booking request",
     `Name: ${data.customerName}`,
@@ -99,11 +107,11 @@ function formatSmsBody(data) {
   if (data.vehicleNotes) lines.push(`Vehicle/notes: ${data.vehicleNotes}`);
   if (data.extraNotes) lines.push(`More: ${data.extraNotes}`);
   let body = lines.join("\n");
-  if (body.length > MAX_SMS_LEN) body = body.slice(0, MAX_SMS_LEN) + "…";
+  if (body.length > MAX_SMS_LEN) body = body.slice(0, MAX_SMS_LEN) + "\u2026";
   return body;
 }
 
-async function sendBookingSms(body) {
+async function sendBookingSms(body: string): Promise<void> {
   const sid = process.env.TWILIO_ACCOUNT_SID;
   const token = process.env.TWILIO_AUTH_TOKEN;
   const to = process.env.MEDIA_TEAM_PHONE;
@@ -118,7 +126,10 @@ async function sendBookingSms(body) {
   }
 
   const client = twilio(sid, token);
-  const payload = { to, body };
+  const payload: { to: string; body: string; messagingServiceSid?: string; from?: string } = {
+    to,
+    body,
+  };
   if (messagingSid) {
     payload.messagingServiceSid = messagingSid;
   } else {
@@ -127,84 +138,62 @@ async function sendBookingSms(body) {
   await client.messages.create(payload);
 }
 
-function parseJsonBody(req) {
-  if (req.body != null && typeof req.body === "object" && !Buffer.isBuffer(req.body)) {
-    return Promise.resolve(req.body);
-  }
-  if (typeof req.body === "string" && req.body.length > 0) {
-    try {
-      return Promise.resolve(JSON.parse(req.body));
-    } catch {
-      return Promise.reject(new Error("invalid_json"));
-    }
-  }
-  return new Promise((resolve, reject) => {
-    let raw = "";
-    req.on("data", (ch) => {
-      raw += ch;
-    });
-    req.on("end", () => {
-      if (!raw) return resolve({});
-      try {
-        resolve(JSON.parse(raw));
-      } catch {
-        reject(new Error("invalid_json"));
-      }
-    });
-    req.on("error", reject);
-  });
+function corsHeaders(): Record<string, string> {
+  return {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+  };
 }
 
-module.exports = async function handler(req, res) {
-  corsHeaders(res);
+export async function OPTIONS() {
+  return new Response(null, { status: 204, headers: corsHeaders() });
+}
 
-  if (req.method === "OPTIONS") {
-    return res.status(204).end();
-  }
-
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST, OPTIONS");
-    return res.status(405).json({ error: "Method not allowed" });
-  }
+export async function POST(req: Request) {
+  const headers = corsHeaders();
 
   if (!process.env.OPENAI_API_KEY) {
-    return res.status(500).json({ error: "Server missing OPENAI_API_KEY." });
+    return Response.json({ error: "Server missing OPENAI_API_KEY." }, { status: 500, headers });
   }
 
-  let body;
+  let body: Record<string, unknown>;
   try {
-    body = await parseJsonBody(req);
-  } catch (e) {
-    if (e && e.message === "invalid_json") {
-      return res.status(400).json({ error: "Invalid JSON body." });
-    }
-    return res.status(400).json({ error: "Could not read request body." });
+    body = (await req.json()) as Record<string, unknown>;
+  } catch {
+    return Response.json({ error: "Invalid JSON body." }, { status: 400, headers });
   }
 
-  const incoming = Array.isArray(body.messages) ? body.messages : null;
+  const incoming = Array.isArray(body.messages) ? (body.messages as unknown[]) : null;
   if (!incoming) {
-    return res.status(400).json({ error: "Expected { messages: [...] }." });
+    return Response.json({ error: "Expected { messages: [...] }." }, { status: 400, headers });
   }
 
-  const filtered = [];
+  const filtered: ChatCompletionMessageParam[] = [];
   for (const m of incoming) {
-    if (!m || (m.role !== "user" && m.role !== "assistant")) continue;
-    const content = typeof m.content === "string" ? m.content : "";
+    if (!m || typeof m !== "object") continue;
+    const role = (m as { role?: unknown }).role;
+    if (role !== "user" && role !== "assistant") continue;
+    const rawContent = (m as { content?: unknown }).content;
+    const content = typeof rawContent === "string" ? rawContent : "";
     if (content.length > MAX_MSG_LEN) {
-      return res.status(400).json({ error: "Message too long." });
+      return Response.json({ error: "Message too long." }, { status: 400, headers });
     }
-    filtered.push({ role: m.role, content });
+    filtered.push({ role, content });
   }
 
   if (filtered.length === 0) {
-    return res.status(400).json({ error: "No valid messages." });
+    return Response.json({ error: "No valid messages." }, { status: 400, headers });
   }
   if (filtered.length > MAX_MESSAGES) {
-    return res.status(400).json({ error: "Too many messages." });
+    return Response.json({ error: "Too many messages." }, { status: 400, headers });
   }
 
   const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-  const messages = [{ role: "system", content: SYSTEM_PROMPT }, ...filtered];
+  const messages: ChatCompletionMessageParam[] = [
+    { role: "system", content: SYSTEM_PROMPT },
+    ...filtered,
+  ];
 
   const first = await openai.chat.completions.create({
     model: "gpt-4o-mini",
@@ -213,15 +202,16 @@ module.exports = async function handler(req, res) {
     tool_choice: "auto",
   });
 
-  const choice = first.choices[0];
-  const msg = choice && choice.message;
+  const msg = first.choices[0]?.message;
   if (!msg) {
-    return res.status(502).json({ error: "No response from model." });
+    return Response.json({ error: "No response from model." }, { status: 502, headers });
   }
 
   if (!msg.tool_calls || msg.tool_calls.length === 0) {
-    const text = msg.content || "";
-    return res.status(200).json({ reply: text, bookingSubmitted: false });
+    return Response.json(
+      { reply: msg.content ?? "", bookingSubmitted: false },
+      { status: 200, headers }
+    );
   }
 
   messages.push(msg);
@@ -238,7 +228,7 @@ module.exports = async function handler(req, res) {
       continue;
     }
 
-    let parsed;
+    let parsed: Record<string, unknown>;
     try {
       parsed = JSON.parse(tc.function.arguments || "{}");
     } catch {
@@ -285,8 +275,7 @@ module.exports = async function handler(req, res) {
     tool_choice: "none",
   });
 
-  const finalMsg = second.choices[0] && second.choices[0].message;
-  const reply = (finalMsg && finalMsg.content) || "Thanks — the team has been notified.";
+  const reply = second.choices[0]?.message?.content || "Thanks — the team has been notified.";
 
-  return res.status(200).json({ reply, bookingSubmitted });
-};
+  return Response.json({ reply, bookingSubmitted }, { status: 200, headers });
+}
